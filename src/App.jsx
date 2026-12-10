@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react'
-import { company, photos, ports, stats, services, corridors, steps, demoFiles, sectors, why, faq } from './data.js'
+import { company, tel, photos, ports, stats, services, corridors, steps, demoFiles, sectors, why, faq } from './data.js'
 
 const wa = (text) => `https://wa.me/${company.whatsapp}${text ? `?text=${encodeURIComponent(text)}` : ''}`
 const reduced = () => typeof matchMedia !== 'undefined' && matchMedia('(prefers-reduced-motion: reduce)').matches
@@ -38,6 +38,33 @@ const sIcons = {
 const Check = () => <svg viewBox="0 0 26 26" fill="none" stroke="currentColor" strokeWidth="3"><path d="M5 13l5 5 11-11" /></svg>
 const WaIcon = () => <svg viewBox="0 0 32 32" fill="#fff" aria-hidden="true"><path d="M16 3a13 13 0 0 0-11.2 19.6L3 29l6.6-1.7A13 13 0 1 0 16 3zm0 23.6c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.6 10.6 0 1 1 16 26.6zm5.8-7.9c-.3-.2-1.9-.9-2.2-1s-.5-.2-.7.2-.8 1-1 1.2-.4.2-.7 0a8.7 8.7 0 0 1-4.3-3.8c-.3-.6.3-.5.9-1.6.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4s-1.2 1.1-1.2 2.7 1.2 3.2 1.4 3.4 2.4 3.6 5.7 5c2.1.9 3 1 4 .8.7-.1 1.9-.8 2.2-1.5s.3-1.4.2-1.5-.3-.2-.6-.4z" /></svg>
 
+
+/* Logo Logispointe redessiné en vectoriel d'après la fiche (globe bleu, navire, avion, conteneurs, flèche verte). */
+function Mark({ id, className = 'mark' }) {
+  return (
+    <svg className={className} viewBox="0 0 220 150" aria-hidden="true">
+      <defs><clipPath id={id}><ellipse cx="104" cy="66" rx="60" ry="56" /></clipPath></defs>
+      <ellipse cx="104" cy="66" rx="60" ry="56" fill="#2b6cb5" />
+      <g clipPath={`url(#${id})`}>
+        <g fill="#fff">
+          <path d="M98 34 l30 -5 l18 -9 c6 -3 12 -3 12 -1 c0 2 -4 5 -10 8 l-16 8 l-8 12 l-6 1 l3 -10 l-14 4 l-5 5 h-5 l2 -6 l-4 -3 z" />
+          <path d="M58 52 c16 -2 40 6 60 22 l-6 5 c-18 -12 -36 -18 -54 -20 z" />
+          <path d="M62 44 c14 -2 28 4 40 12 l-3 4 c-12 -7 -24 -11 -37 -11 z" />
+          <path d="M56 64 c18 2 36 8 52 18 l-4 4 c-16 -8 -32 -13 -48 -15 z" opacity=".85" />
+          <path d="M70 40 l4 -10 l6 14 z M82 40 l4 -9 l6 14 z" />
+          <rect x="112" y="48" width="12" height="24" rx="1" /><rect x="126" y="54" width="10" height="18" rx="1" /><rect x="138" y="58" width="14" height="14" rx="1" />
+          <path d="M108 74 h52 l-6 8 h-42 z" />
+        </g>
+        <g fill="none" stroke="#fff" strokeWidth="4">
+          <path d="M60 128 C100 124 140 110 168 84" /><path d="M70 138 C110 134 148 120 174 96" /><path d="M84 148 C120 144 156 130 180 108" />
+        </g>
+      </g>
+      <path d="M8 74 C26 98 108 104 166 62 L158 50 L212 22 L198 80 L184 70 C118 130 16 122 8 74 Z" fill="#8cc63f" stroke="#fff" strokeWidth="3.5" strokeLinejoin="round" paintOrder="stroke" />
+    </svg>
+  )
+}
+const Logo = ({ id }) => <a className="logo" href="#top" aria-label="Logispointe, accueil"><Mark id={id} /><span>{company.name}<small>{company.activity}</small></span></a>
+
 /* ---------- Sections ---------- */
 function Header() {
   const [open, setOpen] = useState(false)
@@ -45,7 +72,7 @@ function Header() {
   return (
     <header id="hdr">
       <nav className={`nav${open ? ' open' : ''}`}>
-        <a className="logo" href="#top"><i>L</i><Ph>{company.name}</Ph></a>
+        <Logo id="lg-h" />
         <ul>{links.map(([h, t]) => <li key={h}><a href={h} onClick={() => setOpen(false)}>{t}</a></li>)}</ul>
         <a className="btn b-or" href="#devis">Demander un devis</a>
         <button id="menu" aria-label="Menu" aria-expanded={open} onClick={() => setOpen(!open)}>
@@ -321,12 +348,19 @@ function Faq() {
 }
 
 function Contact() {
-  const rows = [['Adresse', company.address], ['Téléphone et WhatsApp', company.phone], ['E-mail', company.email], ['Horaires', company.hours], ['Agrément', company.licence]]
+  const rows = [
+    ['Siège social', company.address],
+    ['Téléphone', <>{company.phones.map((n, i) => <React.Fragment key={n}>{i > 0 && ' / '}<a href={`tel:${tel(n)}`}>{n}</a></React.Fragment>)}</>],
+    ['WhatsApp', <a href={wa()}>{company.phones[0]}</a>, true],
+    ['E-mail', company.email, true],
+    ['Horaires', company.hours, true],
+    ['Agrément', company.licence, true],
+  ]
   return (
     <section className="band contact" id="contact"><div className="c-bg"><Photo k="conseil" w={1600} /></div><div className="wrap grid2">
       <div className="rv"><h2>Un conteneur à sortir ? Parlons-en.</h2><p style={{ fontSize: 18, maxWidth: '40ch' }}>Un déclarant vous répond en français ou en anglais, du lundi au samedi.</p>
         <div className="cta2"><a className="btn b-white" href="#devis">Demander un devis</a><a className="btn b-ghost" href={wa()}>Écrire sur WhatsApp</a></div></div>
-      <div className="ci rv d1">{rows.map(([l, v]) => <div key={l}><b>{l}</b><Ph>{v}</Ph></div>)}</div>
+      <div className="ci rv d1">{rows.map(([l, v, ph]) => <div key={l}><b>{l}</b>{ph ? <Ph>{v}</Ph> : <span>{v}</span>}</div>)}</div>
     </div></section>
   )
 }
@@ -335,8 +369,8 @@ function Footer() {
   return (
     <footer className="band">
       <div className="wrap row">
-        <a className="logo" href="#top"><i>L</i>{company.name}</a>
-        <span>Une entreprise du groupe {company.group} · © {new Date().getFullYear()} Logispointe · Mentions légales</span>
+        <Logo id="lg-f" />
+        <span>Une entreprise du groupe {company.group} · © {new Date().getFullYear()} Logispointe · Mentions légales<br />Siège social : Koumassi, Bd du Gabon · RCCM : {company.rccm} · NCC : {company.ncc}<br />Tél. : {company.phones.map((n, i) => <React.Fragment key={n}>{i > 0 && ' / '}<a href={`tel:${tel(n)}`}>{n}</a></React.Fragment>)}</span>
         <span>Site conçu par {company.designer}</span>
       </div>
       <p className="wrap credits">Photos : {Object.values(photos).map((p, i, a) => <React.Fragment key={p.id}><a href={p.page} target="_blank" rel="noreferrer">{p.author}</a>{i < a.length - 1 ? ', ' : ''}</React.Fragment>)} sur Pexels.</p>
@@ -405,7 +439,7 @@ export default function App() {
   return (
     <>
       <div id="prog" />
-      <div className="notice"><b>Aperçu provisoire</b> Logo, textes, chiffres et coordonnées marqués <span className="ph">&nbsp;ainsi&nbsp;</span> sont à remplacer par les contenus réels de Logispointe.</div>
+      <div className="notice"><b>Aperçu provisoire</b> Textes, chiffres et coordonnées marqués <span className="ph">&nbsp;ainsi&nbsp;</span> sont à remplacer par les contenus réels de Logispointe.</div>
       <Header />
       <main>
         <Hero onTrack={track} />

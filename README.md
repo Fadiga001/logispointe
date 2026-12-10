@@ -39,7 +39,7 @@ Le site est 100 % statique (`base: './'` dans `vite.config.js`), il fonctionne �
 | Chiffres clés, services, étapes, secteurs, FAQ | `src/data.js` |
 | Photos (Pexels, incluses en WebP) | `public/images/` ; crédits dans `src/data.js` et `IMAGES-CREDITS.md` |
 | Mise en page et sections | `src/App.jsx` |
-| Couleurs, typographie, animations | `src/styles.css` (variables en haut du fichier) |
+| Couleurs (charte bleu et vert de Logispointe), typographie, animations | `src/styles.css` (variables en haut du fichier) |
 
 Les contenus provisoires sont entourés du composant `<Ph>` dans `src/App.jsx` (hachurés orange à l'écran).
 Une fois les vrais contenus en place, retirez ces `<Ph>` et le bandeau « Aperçu provisoire » (`className="notice"` dans `App`).
@@ -50,7 +50,10 @@ Une fois les vrais contenus en place, retirez ces `<Ph>` et le bandeau « Aperç
   Pour recevoir les demandes par e-mail, branchez-le dans `Quote()` (`src/App.jsx`) sur Netlify Forms, Formspree ou votre API.
 - **Suivi de dossier** : il fonctionne avec deux dossiers de démonstration (`demoFiles` dans `src/data.js`).
   Pour un vrai suivi, remplacez la recherche par un appel à votre outil de gestion des dossiers.
-- **Logo** : remplacer le carré « L » du composant `Header` et du pied de page par le logo fourni.
+- **Logo** : le logo est redessiné en vectoriel d'après la fiche (composant `Mark` dans `src/App.jsx`, fichiers
+  `public/logo-logispointe.svg` et `public/logo-logispointe-icone.svg`, qui sert aussi d'icône d'onglet).
+  Si Logispointe dispose du fichier original (AI, EPS, SVG ou PNG haute définition), il peut le remplacer.
+- **Compte bancaire** : le n° Orabank de la fiche n'est volontairement pas publié sur le site.
 
 ## Effets inclus
 

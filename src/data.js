@@ -4,15 +4,21 @@
 
 export const company = {
   name: 'LOGISPOINTE',
+  activity: 'Transit – Commissionnaire en douane',
   group: 'ATS',
-  phone: '+225 07 00 00 00 00', // provisoire
-  whatsapp: '2250700000000', // provisoire, format international sans "+"
+  phones: ['07 57 02 02 35', '07 59 34 89 93'], // fiche Logispointe
+  whatsapp: '2250757020235', // à confirmer : numéro WhatsApp (1er numéro de la fiche par défaut)
   email: 'contact@logispointe.ci', // provisoire
-  address: "Zone portuaire de Treichville, Abidjan, Côte d'Ivoire", // provisoire
+  address: "Boulevard du Gabon, Koumassi, Abidjan, Côte d'Ivoire", // siège social (fiche)
+  rccm: 'CI ABJ - 2020-B-14480',
+  ncc: '2043708 Q',
+  // Le n° de compte Orabank figure sur la fiche mais n'est volontairement PAS publié sur le site (à donner sur facture ou sur demande).
   hours: 'Lun. à ven. 8 h à 18 h, sam. 8 h à 13 h', // provisoire
-  licence: 'Commissionnaire en douane agréé n° à fournir', // provisoire
+  licence: 'Agrément de commissionnaire en douane n° à fournir', // provisoire
   designer: 'FADIGA ISSOUF',
 }
+// Numéro au format international pour les liens tel: (Côte d'Ivoire : +225 suivi des 10 chiffres).
+export const tel = (n) => `+225${n.replace(/\s/g, '')}`
 
 // Photos libres de droits (licence Pexels : usage commercial gratuit, attribution non obligatoire mais faite ici).
 // Le script scripts/fetch-images.mjs les télécharge dans public/images/<key>.jpg au moment du build.
@@ -41,12 +47,12 @@ export const stats = [
 ]
 
 export const services = [
-  { code: 'LGPU 104213 1', iso: '22G1', color: '#c4450e', icon: 'doc', photo: 'douane', title: 'Transit et dédouanement', text: "Déclaration en douane, liquidation et paiement des droits, suivi de visite et scanner jusqu'au bon à enlever.", tags: ['Mise à la consommation', 'Transit', 'Admission temporaire'] },
-  { code: 'LGPU 104227 6', iso: '45G1', color: '#0b4d53', icon: 'ship', photo: 'maritime', title: 'Fret maritime', text: "Conteneurs complets et groupage depuis l'Asie, l'Europe et le Moyen-Orient vers Abidjan et San-Pédro.", tags: ['FCL 20 et 40 pieds', 'LCL groupage', 'Conventionnel'] },
-  { code: 'LGPU 104231 0', iso: '22G1', color: '#1d7f86', icon: 'plane', photo: 'aerien', title: 'Fret aérien', text: "Envois urgents et marchandises sensibles via l'aéroport Félix-Houphouët-Boigny, dédouanement inclus.", tags: ['Express', 'Périssables', 'Pharmaceutique'] },
-  { code: 'LGPU 104248 3', iso: '45G1', color: '#c23b16', icon: 'truck', photo: 'routier', title: 'Transport routier et hinterland', text: "Livraison à Abidjan et à l'intérieur, et acheminement en transit vers le Burkina Faso, le Mali et le Niger.", tags: ['Camions plateaux', 'Porte-conteneurs', 'Escorte'] },
-  { code: 'LGPU 104252 9', iso: '22G1', color: '#3a5f63', icon: 'store', photo: 'entrepot', title: 'Entreposage et distribution', text: 'Stockage sous douane ou dédouané, empotage, dépotage et préparation de commandes.', tags: ['Magasin sous douane', 'Inventaire', 'Livraison urbaine'] },
-  { code: 'LGPU 104266 4', iso: '22G1', color: '#0d3f44', icon: 'key', photo: 'conseil', title: 'Conseil et formalités', text: "FDI, BSC, certificats d'origine, exonérations : nous préparons le dossier avant l'arrivée du navire.", tags: ['Conformité', 'Régimes économiques', 'Audit des coûts'] },
+  { code: 'LGPU 104213 1', iso: '22G1', color: '#4f7f1c', icon: 'doc', photo: 'douane', title: 'Transit et dédouanement', text: "Déclaration en douane, liquidation et paiement des droits, suivi de visite et scanner jusqu'au bon à enlever.", tags: ['Mise à la consommation', 'Transit', 'Admission temporaire'] },
+  { code: 'LGPU 104227 6', iso: '45G1', color: '#1f5fa0', icon: 'ship', photo: 'maritime', title: 'Fret maritime', text: "Conteneurs complets et groupage depuis l'Asie, l'Europe et le Moyen-Orient vers Abidjan et San-Pédro.", tags: ['FCL 20 et 40 pieds', 'LCL groupage', 'Conventionnel'] },
+  { code: 'LGPU 104231 0', iso: '22G1', color: '#2b6cb5', icon: 'plane', photo: 'aerien', title: 'Fret aérien', text: "Envois urgents et marchandises sensibles via l'aéroport Félix-Houphouët-Boigny, dédouanement inclus.", tags: ['Express', 'Périssables', 'Pharmaceutique'] },
+  { code: 'LGPU 104248 3', iso: '45G1', color: '#3f6914', icon: 'truck', photo: 'routier', title: 'Transport routier et hinterland', text: "Livraison à Abidjan et à l'intérieur, et acheminement en transit vers le Burkina Faso, le Mali et le Niger.", tags: ['Camions plateaux', 'Porte-conteneurs', 'Escorte'] },
+  { code: 'LGPU 104252 9', iso: '22G1', color: '#3c5a7d', icon: 'store', photo: 'entrepot', title: 'Entreposage et distribution', text: 'Stockage sous douane ou dédouané, empotage, dépotage et préparation de commandes.', tags: ['Magasin sous douane', 'Inventaire', 'Livraison urbaine'] },
+  { code: 'LGPU 104266 4', iso: '22G1', color: '#0f3a6b', icon: 'key', photo: 'conseil', title: 'Conseil et formalités', text: "FDI, BSC, certificats d'origine, exonérations : nous préparons le dossier avant l'arrivée du navire.", tags: ['Conformité', 'Régimes économiques', 'Audit des coûts'] },
 ]
 
 // Distances routières approximatives depuis Abidjan.
